@@ -208,7 +208,7 @@ uv run python -c "import torch, ctranslate2; print(torch.cuda.is_available(), ct
 ### 3. 配置
 
 ```bash
-copy .env.example .env
+copy env_example .env
 ```
 
 填两个 key：

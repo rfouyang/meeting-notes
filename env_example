@@ -1,0 +1,33 @@
+# 复制成 .env 后填写。.env 不会被提交。
+#
+#   copy env_example .env
+#
+# 模型、阈值这些参数不在这里，在 config/settings.py 的各 XxxConfig 类里。
+
+
+# ---------------------------------------------------------------------------
+# 必填：生成会议纪要
+# ---------------------------------------------------------------------------
+# https://platform.openai.com/api-keys
+# 只有最终的文字稿会发到这里；音频和转写全程在本机。
+OPENAI_API_KEY=
+
+# 可选。走代理或兼容端点时才填，例如 https://your-proxy/v1
+# 留空则用官方地址。
+# OPENAI_BASE_URL=
+
+
+# ---------------------------------------------------------------------------
+# 必填：说话人分离（不填则只能用 --no-diarize，纪要里的 Next Step 落不到具体人头上）
+# ---------------------------------------------------------------------------
+# https://huggingface.co/settings/tokens 建一个 read token。
+#
+# 光有 token 还不够 —— 还要在网页上接受三个模型的使用条款，少一个就会在更深的
+# 地方报 403（401 = token 无效，403 = 没接受条款）：
+#
+#   https://hf.co/pyannote/speaker-diarization-3.1
+#   https://hf.co/pyannote/segmentation-3.0
+#   https://hf.co/pyannote/speaker-diarization-community-1
+#
+# token 只用于下载模型权重；分离本身在本机跑，音频不会上传。
+HF_TOKEN=
