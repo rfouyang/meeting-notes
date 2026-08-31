@@ -216,3 +216,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# meeting-notes 专属
+# ---------------------------------------------------------------------------
+
+# 不可再生的数据，见 README「数据目录」一节。
+# 会议录音
+data/meeting/
+# 人员库与声纹样本
+data/speaker/
+# 抢救出来的声纹样本备份
+data/recovered_clips/
+# 文字稿与纪要
+output/
+
+# 可随时重建：转码与转写缓存
+data/cache/
+# 模型权重，uv run python -m model.download_models 可重新拉取
+model/whisper/
+model/pyannote/
+
+# 词汇表里是内部部门与合作方名字，只提交格式示例。
+data/term/*.txt
+!data/term/*.example.txt
+
+.idea/

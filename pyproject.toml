@@ -1,0 +1,37 @@
+[project]
+name = "meeting-notes"
+version = "0.1.0"
+description = "Local meeting recording to speaker-labelled transcript to structured meeting notes"
+requires-python = ">=3.12"
+dependencies = [
+    "faster-whisper>=1.1.0",
+    "gradio>=5.0.0",
+    "numpy>=1.26",
+    "openai>=3.3.1",
+    "pyannote-audio>=3.3.2",
+    "python-dotenv>=1.2.3",
+    "soundcard>=0.4.6",
+    "tiktoken>=0.8.0",
+    "torch>=2.5.0",
+    "torchaudio>=2.5.0",
+]
+
+[tool.uv]
+package = false
+# Build the venv on a real Python installation (the conda env) rather than a
+# uv-downloaded one. A managed Python leaves .venv/Scripts/python.exe as a uv
+# trampoline that PyCharm cannot resolve — it reports "No Python at ..." and
+# refuses the interpreter, even though the venv works fine from the shell.
+python-preference = "only-system"
+
+# CUDA build of torch for the RTX 4070 Ti. Without this, PyPI serves the CPU
+# wheel and diarization runs an order of magnitude slower. explicit = true
+# keeps every other package coming from PyPI.
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+torchaudio = [{ index = "pytorch-cu128" }]
